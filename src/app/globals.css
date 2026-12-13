@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/*
+  Brand colors from the Stag Property Services logo.
+  Keep in sync with brand colors in src/config/business.ts:
+  black #0B0B0B, gold #C9A55A–#D8B36A, cream #F1E6CF.
+*/
+@theme inline {
+  --color-ink: #0b0b0b;
+  --color-gold: #c9a55a;
+  --color-gold-bright: #d8b36a;
+  --color-cream: #f1e6cf;
+  --color-cream-deep: #e6d3ae;
+  --color-cream-muted: #d9cdb8;
+  --color-bark: #3a3126;
+  --color-brick: #8f2d2d;
+  --font-sans: var(--font-source), "Segoe UI", sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 5.75rem;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+}
